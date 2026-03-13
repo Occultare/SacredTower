@@ -1,0 +1,257 @@
+@font-face {
+    font-family: 'Havelseen';
+    src: url('Havelseen.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --bg-color: #060906;
+    --accent-color: #d6bf9b;
+    --text-color: #ffffff;
+    --font-artist: 'IM Fell DW Pica', serif;
+    --font-title: 'Havelseen', cursive;
+    --font-ui: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-ui);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ─── Background Video ─── */
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background-color: var(--bg-color); /* dark bars around 9:16 video */
+}
+
+/* 9:16 video centered, contained — bars (dark bg) visible on sides on desktop */
+.video-bg video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw;
+    height: 100vh;
+    object-fit: contain; /* keeps 9:16, no crop, bars on sides */
+}
+
+/* Dark tint over video to keep text readable */
+.video-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background: rgba(6, 9, 6, 0.45);
+    pointer-events: none;
+}
+
+/* Canvas for Stars */
+#stars-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Noise Overlay */
+.noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+    background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyBAMAAADsEZWCAAAAGFBMVEUAAAA5OTkAAABMTExERERmZmYzMzMyMjJ4D30DAAAABnRSTlMABQUFBAQGCtjbAAAAPklEQVQ4y2NgwA+YwIQhMZBgYmDIZ2BgzGFg4MxhYBCIY2CQiGNgkIlnYJBJYGCQSWRgkEloYJBJZGCQSWBgAAAbjQyx6l3f4AAAAABJRU5ErkJggg==');
+    opacity: 0.05;
+}
+
+.container {
+    position: relative;
+    z-index: 4;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Header / Artist Name */
+.artist-name {
+    font-family: var(--font-artist);
+    font-size: 2.2rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--text-color);
+    margin-bottom: -0.5rem;
+    text-shadow: 0 0 10px rgba(214, 191, 155, 0.3);
+}
+
+/* Track Title */
+.title-section {
+    margin: 0 0 2rem;
+}
+
+.track-title {
+    font-family: var(--font-title);
+    font-size: 7rem;
+    color: var(--accent-color);
+    text-shadow: 0 0 15px rgba(214, 191, 155, 0.4);
+    line-height: 1.0;
+    font-weight: 400;
+    word-spacing: 0.5rem;
+    transform: none;
+}
+
+.last-letter {
+    font-size: 1.2em;
+}
+
+/* Listen Buttons */
+.listen-section {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.listen-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 1.5rem;
+    border: 1px solid rgba(214, 191, 155, 0.3);
+    border-radius: 8px;
+    background: rgba(6, 9, 6, 0.4);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    text-decoration: none;
+    color: #d1b790;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-family: var(--font-ui);
+    position: relative;
+    overflow: hidden;
+}
+
+.listen-btn:hover {
+    background: rgba(214, 191, 155, 0.1);
+    border-color: #d1b790;
+    box-shadow: 0 0 15px rgba(214, 191, 155, 0.2);
+    transform: translateY(-1px);
+}
+
+.listen-btn:active {
+    transform: translateY(1px);
+}
+
+/* Footer Socials */
+.socials {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    padding: 1.5rem 1rem;
+    width: 100%;
+}
+
+.socials a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: color 0.3s ease;
+}
+
+.socials a:hover {
+    color: var(--accent-color);
+}
+
+/* Footer Layout */
+.site-footer {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding-bottom: 30px;
+}
+
+/* Privacy Link */
+.privacy-link {
+    display: inline-block;
+    font-size: 0.75rem;
+    color: #cccccc;
+    text-decoration: none;
+    margin-top: 1rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: var(--font-ui);
+    transition: color 0.3s ease;
+    opacity: 0.8;
+}
+
+.privacy-link:hover {
+    color: var(--accent-color);
+    opacity: 1;
+}
+
+/* Desktop Styles */
+@media (min-width: 768px) {
+    .artist-name {
+        font-size: 2.5rem;
+        margin-bottom: -0.5rem;
+    }
+
+    .track-title {
+        font-size: 9rem;
+    }
+
+    .listen-section {
+        max-width: 400px;
+    }
+
+    .socials {
+        gap: 2rem;
+        padding: 2rem;
+    }
+}
